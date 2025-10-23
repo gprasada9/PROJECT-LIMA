@@ -1,0 +1,155 @@
+
+/* Mengatur gaya umum body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+}
+
+/* Header */
+header {
+    background-color: #2379bd;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;                /* agar tidak ketutup konten saat di-scroll */
+}
+
+/* Navigasi */
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+nav a:hover { text-decoration: underline; }
+
+/* Sidebar */
+.sidebar {
+    background-color: #d1e0f0;
+    padding: 20px;
+    width: 200px;
+    float: left;
+}
+
+/* Konten utama */
+.content {
+    margin-left: 220px;         /* beri ruang untuk sidebar */
+    padding: 20px;
+}
+
+/* Katalog produk */
+.catalog-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;                  /* jarak antar kartu */
+    justify-content: center;    /* biar rapi di tengah */
+}
+
+/* Kartu produk */
+.product-card {
+    background-color: #fff;
+    width: 220px;               /* batasi lebar kartu */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* >>> PERBAIKAN PENTING: batasi ukuran gambar di kartu */
+.product-card img {
+    width: 100%;
+    height: 150px;              /* tinggi seragam */
+    object-fit: cover;          /* crop proporsional supaya tidak gepeng */
+    border-radius: 8px 8px 0 0;
+    display: block;
+}
+
+.product-card h3, .product-card p { margin: 8px 0; }
+
+.product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+}
+
+/* Tombol */
+button {
+    background-color: #00b0ea;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover { background-color: #007bb5; }
+
+/* Jika di dalam <button> ada <a>, warisi warna & hilangkan underline */
+.product-card button a {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* Link tujuan section tidak ketutup header sticky saat scroll */
+section { scroll-margin-top: 90px; }
+
+/* Footer */
+footer {
+    background-color: #2379bd;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 30px;
+}
+
+/* --- Responsif --- */
+@media (max-width: 768px) {
+    .sidebar { width: 100%; float: none; }
+    .content { margin-left: 0; }
+    .catalog-container { justify-content: center; }
+    .product-card { width: 46%; }  /* 2 kolom di tablet */
+}
+
+@media (max-width: 480px) {
+    .product-card { width: 100%; } /* 1 kolom di ponsel */
+    .product-card img { height: 180px; }
+}
+/* --- Perbaikan Tampilan Bagian Tentang Kami --- */
+.content h2 {
+  text-align: center;
+  color: #2379bd;
+  margin-bottom: 15px;
+}
+
+.content p {
+  text-align: justify;
+  background-color: #ffffff;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  line-height: 1.6;
+}
+
+/* --- Bagian Harga Barang --- */
+section#mouse .catalog-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+section#mouse .product-card {
+  width: 220px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section#mouse .product-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+}

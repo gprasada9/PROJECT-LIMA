@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Toko Komputer Galsky — Versi Final</title>
+
+  <!-- Tetap bisa pakai CSS lama jika ingin -->
+  <link rel="stylesheet" href="css/style4.css">
+
+  <style>
+    /* ====== Global & Utility ====== */
+    :root{
+      --primary:#2379bd;
+      --primary-2:#1e90ff;
+      --card:#ffffff;
+      --muted:#546e7a;
+      --shadow:0 4px 10px rgba(0,0,0,.15);
+    }
+
+    html{ scroll-behavior:smooth; }
+    body{ background:#f0f4f8; margin:0; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; }
+
+    .container{ max-width:1100px; margin:auto; }
+
+    /* ====== Header & Nav ====== */
+    header{
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color:#fff; padding:18px 10px;
+      position: sticky; top:0; z-index:20;
+      box-shadow: 0 2px 6px rgba(0,0,0,.2);
+    }
+    header h1{ margin:6px 0 8px; font-weight:700; letter-spacing:.5px; }
+    nav{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    nav a{
+      color:#fff; text-decoration:none; padding:6px 12px; border-radius:6px;
+      transition: background .25s ease, transform .2s ease;
+      font-weight:600;
+    }
+    nav a:hover{ background:rgba(255,255,255,.18); transform: translateY(-1px); }
+
+    /* ====== Layout kiri-kanan: sidebar + content ====== */
+    .sidebar{
+      background:#d1e0f0; padding:18px; width:220px; float:left; border-radius:8px;
+    }
+    .sidebar h3{ margin-top:0; }
+    .sidebar a{ color:#0b4a7c; }
+    .content{ margin-left:240px; padding:20px; }
+
+    /* ====== Section Heading ====== */
+    .section-title{
+      text-align:center; color:var(--primary); margin:0 0 14px; font-size:1.6rem;
+    }
+
+    /* ====== Card umum ====== */
+    .catalog-container{
+      display:flex; flex-wrap:wrap; gap:22px; justify-content:center;
+    }
+    .product-card{
+      width:240px; background:var(--card); border-radius:12px; box-shadow: var(--shadow);
+      padding:12px; text-align:center; transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .product-card img{
+      width:100%; height:160px; object-fit:cover; border-radius:10px;
+      display:block;
+    }
+    .product-card:hover{ transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,.22); }
+    .product-card h3{ margin:10px 0 6px; }
+    .product-meta{ font-size:.9rem; color:#455a64; margin:4px 0; }
+    .price{ font-weight:700; margin:6px 0 10px; }
+    .stars{ color:#f39c12; letter-spacing:1px; }
+
+    button, .btn{
+      background:#00b0ea; color:#fff; border:none; padding:9px 14px; border-radius:8px;
+      cursor:pointer; transition: transform .2s ease, background .25s ease;
+      text-decoration:none; display:inline-block; font-weight:600;
+    }
+    button:hover, .btn:hover{ background:#007bb5; transform: translateY(-1px) scale(1.03); }
+
+    /* ====== Tentang Kami formatting ====== */
+    #tentang .card{
+      background:#fff; padding:18px 22px; border-radius:12px; box-shadow: var(--shadow);
+      line-height:1.7; color:#37474f; text-align:justify;
+    }
+
+    /* ====== Form Kontak ====== */
+    form.contact{ max-width:680px; margin:10px auto 0; display:flex; flex-direction:column; gap:12px; }
+    .form-row{ display:flex; gap:12px; }
+    .form-row > *{ flex:1; }
+    input, textarea{
+      padding:12px; border:1px solid #cfd8dc; border-radius:10px; font-size:1rem; outline:none;
+      background:#fff;
+    }
+    textarea{ min-height:120px; resize:vertical; }
+    input:focus, textarea:focus{ border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30,144,255,.15); }
+
+    /* ====== Footer ====== */
+    footer{
+      background: linear-gradient(90deg, var(--primary-2), var(--primary));
+      color:#fff; text-align:center; padding:20px 12px; margin-top:30px;
+    }
+
+    /* ====== Responsif ====== */
+    @media (max-width: 900px){
+      .sidebar{ float:none; width:auto; margin:0 12px; }
+      .content{ margin-left:0; }
+    }
+    @media (max-width: 520px){
+      .product-card{ width:100%; }
+      .form-row{ flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Toko Komputer Galsky</h1>
+    <nav>
+      <a href="#beranda">Beranda</a>
+      <a href="#produk">Produk</a>
+      <a href="#mouse">Harga</a>
+      <a href="#kategori-produk">Jenis Produk</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container" id="beranda" style="margin-top:14px;">
+  <aside class="sidebar">
+    <h3>Kategori</h3>
+    <ul>
+      <li><a href="#mouse">Mouse</a></li>
+      <li><a href="#monitor">Monitor</a></li>
+      <li><a href="#keyboard">Keyboard</a></li>
+      <li><a href="#casing">Casing</a></li>
+      <li><a href="#memory">Memory</a></li>
+      <li><a href="#accessories">Accessories</a></li>
+    </ul>
+  </aside>
+
+  <main class="content" id="tentang">
+    <h2 class="section-title">Tentang Kami</h2>
+    <div class="card">
+      Selamat datang di Toko Komputer Galsky, destinasi utama Anda untuk mendapatkan berbagai komponen dan aksesoris komputer berkualitas tinggi di Indonesia.
+      Didirikan dengan visi untuk menyediakan perangkat keras terbaik bagi para gamer, profesional, dan pengguna sehari-hari, Galsky berdedikasi untuk menawarkan produk-produk unggulan mulai dari mouse ergonomis, keyboard mekanik RGB, monitor resolusi tinggi, casing gaming futuristik, hingga memori RAM berperforma tinggi.
+      Kami percaya bahwa teknologi seharusnya dapat diakses oleh semua orang. Oleh karena itu, kami tidak hanya menawarkan pilihan produk yang luas, tetapi juga memastikan setiap barang memiliki harga yang kompetitif dan didukung oleh layanan pelanggan yang ramah dan berpengetahuan.
+      Jelajahi katalog kami dan temukan apa pun yang Anda butuhkan untuk merakit, meningkatkan, atau menyempurnakan pengalaman komputasi Anda. Toko Komputer Galsky—di mana kualitas bertemu inovasi.
+    </div>
+  </main>
+</div>
+
+<!-- Produk Pilihan -->
+<section id="produk" class="container" style="padding:10px 20px 0;">
+  <h2 class="section-title">Produk Pilihan</h2>
+  <div class="catalog-container">
+    <!-- Card detail ringkas + tombol menuju bagian harga (#mouse) -->
+    <div class="product-card">
+      <img src="asset/mouse1.jpeg" alt="Mouse Logitech">
+      <h3>Mouse Logitech</h3>
+      <div class="product-meta">Mouse ergonomis sensor presisi</div>
+      <div class="stars">★★★★★</div>
+      <a class="btn" href="#mouse">Detail</a>
+    </div>
+
+    <div class="product-card">
+      <img src="asset/mouse2.jpeg" alt="Mouse Pink">
+      <h3>Mouse Pink</h3>
+      <div class="product-meta">Wireless, senyap, nyaman</div>
+      <div class="stars">★★★★☆</div>
+      <a class="btn" href="#mouse">Detail</a>
+    </div>
+
+    <div class="product-card">
+      <img src="asset/keyboard.jpeg" alt="Keyboard RGB">
+      <h3>Keyboard RGB</h3>
+      <div class="product-meta">Mechanical switch tactile</div>
+      <div class="stars">★★★★☆</div>
+      <a class="btn" href="#mouse">Detail</a>
+    </div>
+
+    <div class="product-card">
+      <img src="asset/monitor.jpeg" alt="Monitor 24 Inch">
+      <h3>Monitor 24&quot;</h3>
+      <div class="product-meta">IPS, 75Hz, bezel tipis</div>
+      <div class="stars">★★★★★</div>
+      <a class="btn" href="#mouse">Detail</a>
+    </div>
+
+    <div class="product-card">
+      <img src="asset/casing.jpeg" alt="Casing Gaming">
+      <h3>Casing Gaming</h3>
+      <div class="product-meta">Airflow kencang + ARGB</div>
+      <div class="stars">★★★★☆</div>
+      <a class="btn" href="#mouse">Detail</a>
+    </div>
+
+    <div class="product-card">
+      <img src="asset/memory.jpeg" alt="RAM DDR4 16GB">
+      <h3>RAM DDR4 16GB</h3>
+      <div class="product-meta">3200 MHz dual channel</div>
+      <div class="stars">★★★★★</div>
+      <a class="btn" href="#mouse">Detail</a>
+    </div>
+  </div>
+</section>
+
+<!-- Harga (anchor target untuk tombol Detail) -->
+<section id="mouse" class="container" style="padding:20px 20px 0;">
+  <h2 class="section-title">Harga Barang</h2>
+  <div class="catalog-container">
+
+    <div class="product-card">
+      <img src="asset/mouse1.jpeg" alt="Mouse 1">
+      <h3>Mouse Logitech</h3>
+      <div class="product-meta">Stok: 24 pcs</div>
+      <div class="stars">★★★★☆</div>
+      <div class="price">Rp 120.000</div>
+      <button class="btn-beli" data-name="Mouse Logitech">Beli</button>
+    </div>
+
+    <div class="product-card">
+      <img src="asset/mouse2.jpeg" alt="Mouse 2">
+      <h3>Mouse Wireless</h3>
+      <div class="product-meta">Stok: 18 pcs</div>
+      <div class="stars">★★★★☆</div>
+      <div class="price">Rp 170.000</div>
+      <button class="btn-beli" data-name="Mouse Wireless">Beli</button>
+    </div>
+
+    <div class="product-card">
+      <img src="asset/keyboard.jpeg" alt="Keyboard">
+      <h3>Keyboard RGB</h3>
+      <div class="product-meta">Stok: 12 pcs</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">Rp 200.000</div>
+      <button class="btn-beli" data-name="Keyboard RGB">Beli</button>
+    </div>
+
+    <div class="product-card">
+      <img src="asset/monitor.jpeg" alt="Monitor">
+      <h3>Monitor 24&quot;</h3>
+      <div class="product-meta">Stok: 9 pcs</div>
+      <div class="stars">★★★★☆</div>
+      <div class="price">Rp 300.000</div>
+      <button class="btn-beli" data-name="Monitor 24&quot;">Beli</button>
+    </div>
+
+    <div class="product-card">
+      <img src="asset/memory.jpeg" alt="Memory">
+      <h3>Memory 16GB</h3>
+      <div class="product-meta">Stok: 30 pcs</div>
+      <div class="stars">★★★★☆</div>
+      <div class="price">Rp 124.000</div>
+      <button class="btn-beli" data-name="Memory 16GB">Beli</button>
+    </div>
+
+    <div class="product-card">
+      <img src="asset/casing.jpeg" alt="Casing">
+      <h3>Casing</h3>
+      <div class="product-meta">Stok: 14 pcs</div>
+      <div class="stars">★★★★☆</div>
+      <div class="price">Rp 120.000</div>
+      <button class="btn-beli" data-name="Casing">Beli</button>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin:16px 0 0;">
+    <a class="btn" href="#beranda">Kembali ke atas</a>
+  </div>
+</section>
+
+<!-- Jenis Produk -->
+<section id="kategori-produk" class="container" style="padding:20px 20px 0;">
+  <h2 class="section-title">Jenis Produk</h2>
+  <div class="catalog-container">
+    <div class="product-card">
+      <img src="asset/mouse1.jpeg" alt="Mouse">
+      <h3>Jenis Mouse</h3>
+      <div class="product-meta">Gaming, Wireless, Ergonomis</div>
+    </div>
+    <div class="product-card">
+      <img src="asset/monitor.jpeg" alt="Monitor">
+      <h3>Jenis Monitor</h3>
+      <div class="product-meta">Full HD, Ultrawide, 4K, Curved</div>
+    </div>
+    <div class="product-card">
+      <img src="asset/keyboard.jpeg" alt="Keyboard">
+      <h3>Jenis Keyboard</h3>
+      <div class="product-meta">Mechanical, RGB, Wireless</div>
+    </div>
+    <div class="product-card">
+      <img src="asset/memory.jpeg" alt="RAM">
+      <h3>Jenis Memory</h3>
+      <div class="product-meta">DDR3, DDR4, DDR5</div>
+    </div>
+  </div>
+</section>
+
+<!-- Kontak -->
+<section id="kontak" class="container" style="padding:20px 20px 12px;">
+  <h2 class="section-title">Kontak Kami</h2>
+  <form class="contact" onsubmit="event.preventDefault(); alert('Terima kasih! Pesan kamu terkirim.');">
+    <div class="form-row">
+      <input type="text" placeholder="Nama lengkap" required>
+      <input type="email" placeholder="Email" required>
+    </div>
+    <textarea placeholder="Tulis pesan kamu di sini..." required></textarea>
+    <button type="submit" class="btn">Kirim</button>
+  </form>
+</section>
+
+<footer>
+  <div class="container">
+    &copy; <span id="year"></span> Toko Komputer Galsky. Semua Hak Dilindungi.
+    <br><small id="last-update"></small>
+  </div>
+</footer>
+
+<script>
+  // Tombol beli -> interaksi ringan
+  document.querySelectorAll('.btn-beli').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const name = btn.getAttribute('data-name') || 'Produk';
+      alert(name + ' berhasil ditambahkan ke keranjang!');
+    });
+  });
+
+  // Tanggal otomatis di footer
+  const now = new Date();
+  document.getElementById('year').textContent = now.getFullYear();
+  document.getElementById('last-update').textContent = 'Terakhir diperbarui: ' + now.toLocaleString();
+</script>
+
+</body>
+</html>
